@@ -105,6 +105,128 @@ const AGENTS_META = {
     }
 };
 
+const TOOLS_MAIN_URL = 'https://linktr.ee/roguestockid';
+
+const TOOLS_ITEMS = [
+    {
+        id: 'ai-image-checker',
+        title: 'AI Image Checker, Fixer & Metadata',
+        category: 'Image Tool · JPG / PNG',
+        audience: 'Kontributor microstock & kreator visual',
+        stack: 'JPG / PNG Analysis · Image Fixer · Metadata Generator',
+        requirements: [
+            'Cek gambar JPG/PNG terdeteksi buatan AI atau tidak',
+            'Alat perbaikan file gambar siap unggah',
+            'Generate judul, deskripsi & keyword metadata'
+        ],
+        problem: 'Kontributor microstock sering ditolak karena artefak AI atau metadata yang belum optimal.',
+        approach: 'Menggabungkan pengecekan deteksi AI JPG/PNG, perbaikan gambar, dan generator metadata dalam satu alur.',
+        result: 'Gambar lebih siap lolos kurasi dengan metadata lengkap dan rapi.',
+        url: 'https://sfl.gl/XgNvZX',
+        images: [],
+        en: {
+            category: 'Image Tool · JPG / PNG',
+            audience: 'Microstock contributors & visual creators',
+            requirements: [
+                'Check whether JPG/PNG images trigger AI detection',
+                'Image repair workflow for upload readiness',
+                'Generate title, description & keyword metadata'
+            ],
+            problem: 'Microstock submissions often get rejected due to AI detection flags or weak metadata.',
+            approach: 'Combine JPG/PNG AI detection checks, image cleanup/repair, and metadata generation in one workflow.',
+            result: 'Cleaner images ready for curation with complete metadata.'
+        }
+    },
+    {
+        id: 'multi-format-asset-generator',
+        title: 'Generator JPG/PNG/EPS/SVG & Metadata',
+        category: 'Asset Generator · Raster & Vektor',
+        audience: 'Desainer grafis & seller microstock',
+        stack: 'JPG · PNG · EPS · SVG · Style Presets · Metadata',
+        requirements: [
+            'Output multi-format: JPG, PNG, EPS & SVG',
+            'Pilihan style lengkap termasuk line art dll.',
+            'Generator metadata otomatis per aset'
+        ],
+        problem: 'Membuat variasi aset raster/vektor dengan banyak style sekaligus menyiapkan metadatanya memakan waktu.',
+        approach: 'Menyediakan generator multi-format JPG/PNG/EPS/SVG dengan preset style lengkap (line art, dll.) dan metadata.',
+        result: 'Produksi aset grafis berbagai gaya lebih cepat dengan metadata langsung jadi.',
+        url: 'https://link2unlock.com/e58d5',
+        images: [],
+        en: {
+            title: 'JPG/PNG/EPS/SVG Generator & Metadata',
+            category: 'Asset Generator · Raster & Vector',
+            audience: 'Graphic designers & microstock sellers',
+            requirements: [
+                'Multi-format export: JPG, PNG, EPS & SVG',
+                'Full art styles including line art and more',
+                'Automatic metadata generator per asset'
+            ],
+            problem: 'Producing raster/vector assets across many styles with matching metadata takes too long manually.',
+            approach: 'Provide a JPG/PNG/EPS/SVG generator with rich style presets (line art, etc.) and built-in metadata.',
+            result: 'Faster multi-style asset creation with ready-to-use metadata.'
+        }
+    },
+    {
+        id: 'youtube-ai-video-checker',
+        title: 'YouTube AI Video Checker, Fixer & SEO',
+        category: 'Video Tool · YouTube / MP4',
+        audience: 'Kreator YouTube & editor video',
+        stack: 'AI Video Check · Video Fixer · Export MP4 · SEO Generator',
+        requirements: [
+            'Pengecekan video buatan AI atau bukan untuk kebutuhan YouTube',
+            'Alat perbaikan video & simpan langsung ke MP4',
+            'Generator SEO judul, deskripsi & tag/metadata'
+        ],
+        problem: 'Video untuk YouTube berisiko terkena penandaan AI atau rendah jangkauan jika SEO & metadatanya kurang tepat.',
+        approach: 'Menyediakan pengecekan status AI pada video, fitur perbaikan plus ekspor MP4, dan generator SEO/metadata YouTube.',
+        result: 'Video MP4 siap upload beserta paket SEO dan metadata YouTube yang terstruktur.',
+        url: 'https://sfl.gl/3p12FZn7',
+        images: [],
+        en: {
+            category: 'Video Tool · YouTube / MP4',
+            audience: 'YouTube creators & video editors',
+            requirements: [
+                'Check whether videos look AI-generated for YouTube needs',
+                'Video repair tool and direct save to MP4',
+                'YouTube SEO & metadata generator (title, description, tags)'
+            ],
+            problem: 'YouTube uploads risk AI-content issues or weak reach when video quality and SEO metadata are neglected.',
+            approach: 'Bundle AI video screening, cleanup with MP4 export, and a YouTube SEO/metadata generator.',
+            result: 'Upload-ready MP4 videos paired with structured YouTube SEO metadata.'
+        }
+    },
+    {
+        id: 'eps-ai-quality-checker',
+        title: 'EPS AI Detector & Quality Checker',
+        category: 'Vector Tool · EPS / Microstock',
+        audience: 'Vektor artist & kontributor microstock',
+        stack: 'EPS AI Detection · Vector Quality Check',
+        requirements: [
+            'Cek file EPS terdeteksi buatan AI atau bukan',
+            'Cek kualitas struktur & teknis file EPS',
+            'Foto pratinjau segera menyusul'
+        ],
+        problem: 'File EPS yang tampak rapi secara visual masih bisa bermasalah di kurasi kualitas atau terdeteksi AI.',
+        approach: 'Melakukan pemeriksaan khusus file EPS untuk deteksi indikasi AI sekaligus audit kualitas vektor.',
+        result: 'Validasi file EPS sebelum diunggah agar lebih aman dari penolakan teknis.',
+        url: 'https://sfl.gl/rEuQBh3',
+        images: [],
+        en: {
+            category: 'Vector Tool · EPS / Microstock',
+            audience: 'Vector artists & microstock contributors',
+            requirements: [
+                'Check whether EPS files trigger AI detection',
+                'Inspect technical quality of EPS vector files',
+                'Preview screenshots coming soon'
+            ],
+            problem: 'Visually clean EPS files can still fail quality checks or trigger automated AI detection.',
+            approach: 'Dedicated EPS inspection covering both AI-generation checks and vector quality validation.',
+            result: 'Pre-upload EPS validation to reduce technical and AI-flag rejections.'
+        }
+    }
+];
+
 /** Enrichment for Karya cards keyed by repo name (topic: business-system-arishadisopiyan) */
 const FEATURED_META = {
     'sijama': {
@@ -787,6 +909,54 @@ async function renderFeaturedProjects() {
     observeElements();
 }
 
+function renderToolsProjects() {
+    const grid = document.getElementById('tools-grid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    TOOLS_ITEMS.forEach((item) => {
+        const meta = localizeMeta(item);
+        const title = meta.title || item.title;
+        const category = meta.category || item.category || 'Tools';
+        const url = meta.url || TOOLS_MAIN_URL;
+        const reqList = Array.isArray(meta.requirements) && meta.requirements.length
+            ? `<li><strong>${escapeHTML(ui('labelNeeds'))}</strong> ${meta.requirements.map((r) => escapeHTML(r)).join(' · ')}</li>`
+            : '';
+        const audienceLine = meta.audience
+            ? `<li><strong>${escapeHTML(ui('labelFor'))}</strong> ${escapeHTML(meta.audience)}</li>`
+            : '';
+        const stackLine = meta.stack
+            ? `<li><strong>${escapeHTML(ui('labelStack'))}</strong> ${escapeHTML(meta.stack)}</li>`
+            : '';
+
+        const caseBlock = `<ul class="case-meta">
+            ${audienceLine}
+            <li><strong>${escapeHTML(ui('labelChallenge'))}</strong> ${escapeHTML(meta.problem)}</li>
+            <li><strong>${escapeHTML(ui('labelSolution'))}</strong> ${escapeHTML(meta.approach)}</li>
+            <li><strong>${escapeHTML(ui('labelResult'))}</strong> ${escapeHTML(meta.result)}</li>
+            ${reqList}
+            ${stackLine}
+        </ul>`;
+
+        const card = document.createElement('article');
+        card.className = 'project-card featured-card';
+        card.innerHTML = `
+            <div class="project-image thumb-gallery" data-tool="${escapeHTML(item.id)}"></div>
+            <div class="project-info">
+                <div class="project-category">${escapeHTML(category)}</div>
+                <h3 class="project-title">${escapeHTML(title)}</h3>
+                ${caseBlock}
+                <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(ui('openTool'))}</a>
+            </div>
+        `;
+        grid.appendChild(card);
+        hydrateCardGallery(card, item.id, title, item.images || []);
+    });
+
+    observeElements();
+}
+
 async function fetchGitHubProfile() {
     try {
         const response = await fetch(`https://api.github.com/users/${OWNER}`);
@@ -867,6 +1037,54 @@ async function renderAgentsProjects() {
     observeElements();
 }
 
+function renderToolsProjects() {
+    const grid = document.getElementById('tools-grid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    TOOLS_ITEMS.forEach((item) => {
+        const meta = localizeMeta(item);
+        const title = meta.title || item.title;
+        const category = meta.category || item.category || 'Tools';
+        const url = meta.url || TOOLS_MAIN_URL;
+        const reqList = Array.isArray(meta.requirements) && meta.requirements.length
+            ? `<li><strong>${escapeHTML(ui('labelNeeds'))}</strong> ${meta.requirements.map((r) => escapeHTML(r)).join(' · ')}</li>`
+            : '';
+        const audienceLine = meta.audience
+            ? `<li><strong>${escapeHTML(ui('labelFor'))}</strong> ${escapeHTML(meta.audience)}</li>`
+            : '';
+        const stackLine = meta.stack
+            ? `<li><strong>${escapeHTML(ui('labelStack'))}</strong> ${escapeHTML(meta.stack)}</li>`
+            : '';
+
+        const caseBlock = `<ul class="case-meta">
+            ${audienceLine}
+            <li><strong>${escapeHTML(ui('labelChallenge'))}</strong> ${escapeHTML(meta.problem)}</li>
+            <li><strong>${escapeHTML(ui('labelSolution'))}</strong> ${escapeHTML(meta.approach)}</li>
+            <li><strong>${escapeHTML(ui('labelResult'))}</strong> ${escapeHTML(meta.result)}</li>
+            ${reqList}
+            ${stackLine}
+        </ul>`;
+
+        const card = document.createElement('article');
+        card.className = 'project-card featured-card';
+        card.innerHTML = `
+            <div class="project-image thumb-gallery" data-tool="${escapeHTML(item.id)}"></div>
+            <div class="project-info">
+                <div class="project-category">${escapeHTML(category)}</div>
+                <h3 class="project-title">${escapeHTML(title)}</h3>
+                ${caseBlock}
+                <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(ui('openTool'))}</a>
+            </div>
+        `;
+        grid.appendChild(card);
+        hydrateCardGallery(card, item.id, title, item.images || []);
+    });
+
+    observeElements();
+}
+
 function renderSocialFallback() {
     renderConnectIcons();
 }
@@ -903,6 +1121,7 @@ function setupSiteLang() {
         renderAvailability();
         renderFeaturedProjects();
         renderAgentsProjects();
+        renderToolsProjects();
     });
 }
 
@@ -935,9 +1154,58 @@ async function initApp() {
     await Promise.allSettled([
         renderFeaturedProjects(),
         renderAgentsProjects(),
+        renderToolsProjects(),
         fetchGitHubProfile(),
         fetchGitHubSocials()
     ]);
+
+    observeElements();
+}
+
+function renderToolsProjects() {
+    const grid = document.getElementById('tools-grid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    TOOLS_ITEMS.forEach((item) => {
+        const meta = localizeMeta(item);
+        const title = meta.title || item.title;
+        const category = meta.category || item.category || 'Tools';
+        const url = meta.url || TOOLS_MAIN_URL;
+        const reqList = Array.isArray(meta.requirements) && meta.requirements.length
+            ? `<li><strong>${escapeHTML(ui('labelNeeds'))}</strong> ${meta.requirements.map((r) => escapeHTML(r)).join(' · ')}</li>`
+            : '';
+        const audienceLine = meta.audience
+            ? `<li><strong>${escapeHTML(ui('labelFor'))}</strong> ${escapeHTML(meta.audience)}</li>`
+            : '';
+        const stackLine = meta.stack
+            ? `<li><strong>${escapeHTML(ui('labelStack'))}</strong> ${escapeHTML(meta.stack)}</li>`
+            : '';
+
+        const caseBlock = `<ul class="case-meta">
+            ${audienceLine}
+            <li><strong>${escapeHTML(ui('labelChallenge'))}</strong> ${escapeHTML(meta.problem)}</li>
+            <li><strong>${escapeHTML(ui('labelSolution'))}</strong> ${escapeHTML(meta.approach)}</li>
+            <li><strong>${escapeHTML(ui('labelResult'))}</strong> ${escapeHTML(meta.result)}</li>
+            ${reqList}
+            ${stackLine}
+        </ul>`;
+
+        const card = document.createElement('article');
+        card.className = 'project-card featured-card';
+        card.innerHTML = `
+            <div class="project-image thumb-gallery" data-tool="${escapeHTML(item.id)}"></div>
+            <div class="project-info">
+                <div class="project-category">${escapeHTML(category)}</div>
+                <h3 class="project-title">${escapeHTML(title)}</h3>
+                ${caseBlock}
+                <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(ui('openTool'))}</a>
+            </div>
+        `;
+        grid.appendChild(card);
+        hydrateCardGallery(card, item.id, title, item.images || []);
+    });
 
     observeElements();
 }

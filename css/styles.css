@@ -1012,6 +1012,10 @@ nav {
     grid-template-columns: repeat(3, 1fr);
 }
 
+.tools-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
 .pagination {
     display: flex;
     justify-content: center;
@@ -1773,6 +1777,7 @@ footer,
 @media (max-width: 1024px) and (min-width: 769px) {
     .projects-grid,
     .agents-grid,
+    .tools-grid,
     .sketchfab-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1868,7 +1873,8 @@ footer,
     }
 
     .projects-grid,
-    .agents-grid {
+    .agents-grid,
+    .tools-grid {
         grid-template-columns: 1fr;
     }
 
