@@ -109,6 +109,39 @@ const TOOLS_MAIN_URL = 'https://linktr.ee/roguestockid';
 
 const TOOLS_ITEMS = [
     {
+        id: 'rogue-character-studio',
+        title: 'Rogue Character Studio',
+        category: '3D Character Tool · WebGL 2 / Browser',
+        audience: 'Game developer, 3D artist & kreator karakter',
+        stack: 'WebGL 2 · Three.js · Morphs & Rig · Photo Match · Mocap Clips',
+        requirements: [
+            'Kustomisasi proporsi, wajah, rambut, outfit & game rig langsung di browser',
+            'Analisis foto wajah lokal di browser (tanpa unggah ke server)',
+            'Preview animasi game & mocap CMU lengkap dengan opsi root motion',
+            'Ekspor karakter 3D, preset JSON, dan snapshot PNG tanpa instalasi'
+        ],
+        problem: 'Membuat karakter 3D siap rig dan animasi game biasanya butuh software berat serta pipeline yang panjang.',
+        approach: 'Menyediakan studio karakter 3D statis berbasis WebGL 2 dengan morph lengkap, photo matching lokal, preview mocap, dan ekspor instan.',
+        result: 'Kreator dan developer bisa menyusun, menguji animasi, dan mengekspor karakter 3D langsung dari browser.',
+        url: 'https://rogue-dev-studio.github.io/rogue-character-studio/',
+        linkLabel: 'Buka Character Studio →',
+        images: [],
+        en: {
+            category: '3D Character Tool · WebGL 2 / Browser',
+            audience: 'Game developers, 3D artists & character creators',
+            requirements: [
+                'Customize body/face morphs, hair, outfits & game rig directly in browser',
+                'In-browser photo matching for face, skin & hair (no server upload)',
+                'Preview game animations & CMU mocap clips with root-motion control',
+                'Zero-install export for 3D characters, JSON presets, and PNG snapshots'
+            ],
+            problem: 'Building rigged, animation-ready 3D characters typically requires heavy desktop tools and complex pipelines.',
+            approach: 'Deliver a static WebGL 2 character studio with morph targets, local photo matching, mocap preview, and instant export.',
+            result: 'Creators and game developers can customize, preview animations, and export 3D characters straight from the browser.',
+            linkLabel: 'Open Character Studio →'
+        }
+    },
+    {
         id: 'ai-image-checker',
         title: 'AI Image Checker, Fixer & Metadata',
         category: 'Image Tool · JPG / PNG',
@@ -272,7 +305,7 @@ const FEATURED_META = {
             'Demo publik tanpa instalasi lokal'
         ],
         problem: 'Tim kesulitan melihat gambaran kerja proyek sebelum membangun sistem sendiri.',
-        approach: 'Menyediakan demo UI manajemen proyek yang bisa langsung dicoba. Bukan PMS produksi.',
+        approach: 'Menyediakan demo UI manajemen proyek interaktif yang bisa langsung dicoba sebelum masuk tahap pengembangan kustom.',
         result: 'Alur tugas dan progress terlihat di browser.',
         url: 'https://demo-pms.netlify.app/',
         en: {
@@ -285,7 +318,7 @@ const FEATURED_META = {
                 'Public demo without local install'
             ],
             problem: 'Teams struggle to see project work before building their own system.',
-            approach: 'Provide a project-management UI demo you can try immediately. Not a production PMS.',
+            approach: 'Provide an interactive project-management UI demo to test workflows ahead of a custom production build.',
             result: 'Task flow and progress are visible in the browser.'
         }
     },
@@ -899,7 +932,10 @@ async function renderFeaturedProjects() {
                 <div class="project-category">${escapeHTML(category)}</div>
                 <h3 class="project-title">${escapeHTML(title)}</h3>
                 ${caseBlock}
-                <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(ui('openLink'))}</a>
+                <div class="project-actions">
+                    <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(ui('openLink'))}</a>
+                    <a href="contact/" class="project-link project-link-secondary">${escapeHTML(ui('commissionSimilar'))}</a>
+                </div>
             </div>
         `;
         grid.appendChild(card);
@@ -920,6 +956,7 @@ function renderToolsProjects() {
         const title = meta.title || item.title;
         const category = meta.category || item.category || 'Tools';
         const url = meta.url || TOOLS_MAIN_URL;
+        const linkLabel = meta.linkLabel || ui('openTool');
         const reqList = Array.isArray(meta.requirements) && meta.requirements.length
             ? `<li><strong>${escapeHTML(ui('labelNeeds'))}</strong> ${meta.requirements.map((r) => escapeHTML(r)).join(' · ')}</li>`
             : '';
@@ -947,7 +984,7 @@ function renderToolsProjects() {
                 <div class="project-category">${escapeHTML(category)}</div>
                 <h3 class="project-title">${escapeHTML(title)}</h3>
                 ${caseBlock}
-                <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(ui('openTool'))}</a>
+                <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(linkLabel)}</a>
             </div>
         `;
         grid.appendChild(card);
@@ -1037,54 +1074,6 @@ async function renderAgentsProjects() {
     observeElements();
 }
 
-function renderToolsProjects() {
-    const grid = document.getElementById('tools-grid');
-    if (!grid) return;
-
-    grid.innerHTML = '';
-
-    TOOLS_ITEMS.forEach((item) => {
-        const meta = localizeMeta(item);
-        const title = meta.title || item.title;
-        const category = meta.category || item.category || 'Tools';
-        const url = meta.url || TOOLS_MAIN_URL;
-        const reqList = Array.isArray(meta.requirements) && meta.requirements.length
-            ? `<li><strong>${escapeHTML(ui('labelNeeds'))}</strong> ${meta.requirements.map((r) => escapeHTML(r)).join(' · ')}</li>`
-            : '';
-        const audienceLine = meta.audience
-            ? `<li><strong>${escapeHTML(ui('labelFor'))}</strong> ${escapeHTML(meta.audience)}</li>`
-            : '';
-        const stackLine = meta.stack
-            ? `<li><strong>${escapeHTML(ui('labelStack'))}</strong> ${escapeHTML(meta.stack)}</li>`
-            : '';
-
-        const caseBlock = `<ul class="case-meta">
-            ${audienceLine}
-            <li><strong>${escapeHTML(ui('labelChallenge'))}</strong> ${escapeHTML(meta.problem)}</li>
-            <li><strong>${escapeHTML(ui('labelSolution'))}</strong> ${escapeHTML(meta.approach)}</li>
-            <li><strong>${escapeHTML(ui('labelResult'))}</strong> ${escapeHTML(meta.result)}</li>
-            ${reqList}
-            ${stackLine}
-        </ul>`;
-
-        const card = document.createElement('article');
-        card.className = 'project-card featured-card';
-        card.innerHTML = `
-            <div class="project-image thumb-gallery" data-tool="${escapeHTML(item.id)}"></div>
-            <div class="project-info">
-                <div class="project-category">${escapeHTML(category)}</div>
-                <h3 class="project-title">${escapeHTML(title)}</h3>
-                ${caseBlock}
-                <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(ui('openTool'))}</a>
-            </div>
-        `;
-        grid.appendChild(card);
-        hydrateCardGallery(card, item.id, title, item.images || []);
-    });
-
-    observeElements();
-}
-
 function renderSocialFallback() {
     renderConnectIcons();
 }
@@ -1158,54 +1147,6 @@ async function initApp() {
         fetchGitHubProfile(),
         fetchGitHubSocials()
     ]);
-
-    observeElements();
-}
-
-function renderToolsProjects() {
-    const grid = document.getElementById('tools-grid');
-    if (!grid) return;
-
-    grid.innerHTML = '';
-
-    TOOLS_ITEMS.forEach((item) => {
-        const meta = localizeMeta(item);
-        const title = meta.title || item.title;
-        const category = meta.category || item.category || 'Tools';
-        const url = meta.url || TOOLS_MAIN_URL;
-        const reqList = Array.isArray(meta.requirements) && meta.requirements.length
-            ? `<li><strong>${escapeHTML(ui('labelNeeds'))}</strong> ${meta.requirements.map((r) => escapeHTML(r)).join(' · ')}</li>`
-            : '';
-        const audienceLine = meta.audience
-            ? `<li><strong>${escapeHTML(ui('labelFor'))}</strong> ${escapeHTML(meta.audience)}</li>`
-            : '';
-        const stackLine = meta.stack
-            ? `<li><strong>${escapeHTML(ui('labelStack'))}</strong> ${escapeHTML(meta.stack)}</li>`
-            : '';
-
-        const caseBlock = `<ul class="case-meta">
-            ${audienceLine}
-            <li><strong>${escapeHTML(ui('labelChallenge'))}</strong> ${escapeHTML(meta.problem)}</li>
-            <li><strong>${escapeHTML(ui('labelSolution'))}</strong> ${escapeHTML(meta.approach)}</li>
-            <li><strong>${escapeHTML(ui('labelResult'))}</strong> ${escapeHTML(meta.result)}</li>
-            ${reqList}
-            ${stackLine}
-        </ul>`;
-
-        const card = document.createElement('article');
-        card.className = 'project-card featured-card';
-        card.innerHTML = `
-            <div class="project-image thumb-gallery" data-tool="${escapeHTML(item.id)}"></div>
-            <div class="project-info">
-                <div class="project-category">${escapeHTML(category)}</div>
-                <h3 class="project-title">${escapeHTML(title)}</h3>
-                ${caseBlock}
-                <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHTML(ui('openTool'))}</a>
-            </div>
-        `;
-        grid.appendChild(card);
-        hydrateCardGallery(card, item.id, title, item.images || []);
-    });
 
     observeElements();
 }
