@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T11:41:35.599Z",
+  "generatedAt": "2026-12-18T16:59:19.742Z",
   "owner": "rogue-dev-studio",
   "topics": {
     "lab": "experiment-arishadisopiyan",
@@ -590,6 +590,26 @@
   ],
   "archive": [
     {
+      "name": "ecosystem-simulator",
+      "description": "",
+      "homepage": "https://rogue-dev-studio.github.io/ecosystem-simulator/",
+      "html_url": "https://github.com/rogue-dev-studio/ecosystem-simulator",
+      "language": "HTML",
+      "default_branch": "main",
+      "updated_at": "2026-12-18T13:28:00Z",
+      "images": []
+    },
+    {
+      "name": "heightmap-and-terrain-generator",
+      "description": "",
+      "homepage": "https://rogue-dev-studio.github.io/heightmap-and-terrain-generator/",
+      "html_url": "https://github.com/rogue-dev-studio/heightmap-and-terrain-generator",
+      "language": "JavaScript",
+      "default_branch": "main",
+      "updated_at": "2026-12-18T13:18:07Z",
+      "images": []
+    },
+    {
       "name": "rogue-character-studio",
       "description": "",
       "homepage": "https://rogue-dev-studio.github.io/rogue-character-studio/",
@@ -1167,26 +1187,6 @@
       "language": "",
       "default_branch": "main",
       "updated_at": "2026-09-26T07:51:59Z",
-      "images": []
-    },
-    {
-      "name": "rogue-llm-gateway-routing-skill",
-      "description": "Canonical LLM gateway/routing/proxy playbook: multi-provider failover, token reduction proxies, and cost wrappers.",
-      "homepage": "",
-      "html_url": "https://github.com/rogue-dev-studio/rogue-llm-gateway-routing-skill",
-      "language": "",
-      "default_branch": "main",
-      "updated_at": "2026-09-26T07:51:57Z",
-      "images": []
-    },
-    {
-      "name": "rogue-linear-mcp",
-      "description": "Rogue Linear MCP - remote issue tracking tools for agents",
-      "homepage": "",
-      "html_url": "https://github.com/rogue-dev-studio/rogue-linear-mcp",
-      "language": "",
-      "default_branch": "main",
-      "updated_at": "2026-09-26T07:51:54Z",
       "images": []
     }
   ]
