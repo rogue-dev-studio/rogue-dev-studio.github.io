@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T02:51:53.041Z",
+  "generatedAt": "2026-12-19T11:08:18.893Z",
   "owner": "rogue-dev-studio",
   "topics": {
     "lab": "experiment-arishadisopiyan",
@@ -590,6 +590,16 @@
   ],
   "archive": [
     {
+      "name": "roguecast-relay",
+      "description": "",
+      "homepage": "https://rogue-dev-studio.github.io/roguecast-relay/",
+      "html_url": "https://github.com/rogue-dev-studio/roguecast-relay",
+      "language": "Python",
+      "default_branch": "main",
+      "updated_at": "2026-12-19T09:29:35Z",
+      "images": []
+    },
+    {
       "name": "ecosystem-simulator",
       "description": "",
       "homepage": "https://rogue-dev-studio.github.io/ecosystem-simulator/",
@@ -1177,16 +1187,6 @@
       "language": "",
       "default_branch": "main",
       "updated_at": "2026-09-26T07:52:03Z",
-      "images": []
-    },
-    {
-      "name": "rogue-marketing-ideas-skill",
-      "description": "Generate tailored SaaS and product marketing ideas across organic, paid, community, partnerships, product-led growth, retention, and launch channels. Use when the user asks for `/marketing-ideas`, marketing brainstorms, launch ideas, channel ideas, growth tactics, or a prioritized marketing plan.",
-      "homepage": "",
-      "html_url": "https://github.com/rogue-dev-studio/rogue-marketing-ideas-skill",
-      "language": "",
-      "default_branch": "main",
-      "updated_at": "2026-09-26T07:51:59Z",
       "images": []
     }
   ]
