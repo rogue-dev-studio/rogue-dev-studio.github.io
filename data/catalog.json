@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:08:18.893Z",
+  "generatedAt": "2026-12-19T16:08:32.632Z",
   "owner": "rogue-dev-studio",
   "topics": {
     "lab": "experiment-arishadisopiyan",
@@ -590,6 +590,16 @@
   ],
   "archive": [
     {
+      "name": "ecosystem-simulator",
+      "description": "",
+      "homepage": "https://rogue-dev-studio.github.io/ecosystem-simulator/",
+      "html_url": "https://github.com/rogue-dev-studio/ecosystem-simulator",
+      "language": "JavaScript",
+      "default_branch": "main",
+      "updated_at": "2026-12-19T13:49:15Z",
+      "images": []
+    },
+    {
       "name": "roguecast-relay",
       "description": "",
       "homepage": "https://rogue-dev-studio.github.io/roguecast-relay/",
@@ -597,16 +607,6 @@
       "language": "Python",
       "default_branch": "main",
       "updated_at": "2026-12-19T09:29:35Z",
-      "images": []
-    },
-    {
-      "name": "ecosystem-simulator",
-      "description": "",
-      "homepage": "https://rogue-dev-studio.github.io/ecosystem-simulator/",
-      "html_url": "https://github.com/rogue-dev-studio/ecosystem-simulator",
-      "language": "HTML",
-      "default_branch": "main",
-      "updated_at": "2026-12-18T13:28:00Z",
       "images": []
     },
     {
